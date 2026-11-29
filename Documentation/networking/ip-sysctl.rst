@@ -1337,6 +1337,22 @@ ip_local_reserved_ports - list of comma separated ranges
 
 	Default: Empty
 
+ip_local_unbindable_ports - list of comma separated ranges
+	Specify the ports which are not directly bind()able.
+
+	Usually you would use this to block the use of ports which
+	are invalid due to something outside of the control of the
+	kernel. For example a port stolen by the modem proxy for
+	Wi-Fi calling.
+
+	This only applies to the initial network namespace and only
+	to explicit binds. Use ip_local_reserved_ports as well to keep
+	automatic port assignment away from these ports.
+
+	The format is the same as ip_local_reserved_ports.
+
+	Default: Empty
+
 ip_unprivileged_port_start - INTEGER
 	This is a per-namespace sysctl.  It defines the first
 	unprivileged port in the network namespace.  Privileged ports

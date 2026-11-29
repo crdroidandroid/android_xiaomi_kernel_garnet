@@ -379,6 +379,16 @@ static inline bool inet_port_requires_bind_service(struct net *net, unsigned sho
 	return port < READ_ONCE(net->ipv4.sysctl_ip_prot_sock);
 }
 
+extern unsigned long *sysctl_local_unbindable_ports;
+
+/* Only the initial namespace has a list: that is where netmgrd writes it */
+static inline bool inet_is_local_unbindable_port(struct net *net, unsigned short port)
+{
+	if (!net_eq(net, &init_net))
+		return false;
+	return test_bit(port, sysctl_local_unbindable_ports);
+}
+
 #else
 static inline bool inet_is_local_reserved_port(struct net *net, unsigned short port)
 {
@@ -388,6 +398,11 @@ static inline bool inet_is_local_reserved_port(struct net *net, unsigned short p
 static inline bool inet_port_requires_bind_service(struct net *net, unsigned short port)
 {
 	return port < PROT_SOCK;
+}
+
+static inline bool inet_is_local_unbindable_port(struct net *net, unsigned short port)
+{
+	return false;
 }
 #endif
 
